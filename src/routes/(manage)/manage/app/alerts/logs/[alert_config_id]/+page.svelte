@@ -106,7 +106,7 @@
       if (result.error) {
         toast.error($adminT(result.error));
       } else {
-        toast.success($adminT("Status updated to {newStatus}", { newStatus: newStatus }));
+        toast.success($adminT("Status updated to {newStatus}", { newStatus: $adminT(newStatus) }));
         await fetchAlerts();
       }
     } catch (error) {
@@ -192,7 +192,7 @@
   <!-- Filter -->
   <div class="flex items-center gap-3">
     <Select.Root type="single" value={statusFilter} onValueChange={handleStatusChange}>
-      <Select.Trigger class="w-36">
+      <Select.Trigger class="w-36" aria-label={$adminT("Filter alerts by status")}>
         {statusFilter === "ALL"
           ? $adminT("All Status")
           : $adminT(statusFilter === "TRIGGERED" ? "Triggered" : "Resolved")}

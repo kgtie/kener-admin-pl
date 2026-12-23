@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { createAdminI18n } from "./context";
+  import { createAdminI18n } from "./provider";
   import type { ComponentProps } from "svelte";
   import LanguageSwitcher from "./LanguageSwitcher.svelte";
   import Internationalization from "../../routes/(manage)/manage/app/internationalization/+page.svelte";
@@ -8,9 +8,12 @@
   import Oidc from "../../routes/(manage)/manage/app/oidc/+page.svelte";
   import DangerZone from "../../routes/(manage)/manage/app/monitors/[tag]/components/DangerZoneCard.svelte";
   import ProviderSettingsPanel from "$lib/components/manage/ProviderSettingsPanel.svelte";
+  import { Toaster } from "$lib/components/ui/sonner/index.js";
+  import * as Tooltip from "$lib/components/ui/tooltip/index.js";
   import type { MonitorRecord } from "$lib/server/types/db";
 
   let { view }: { view: "internationalization" | "alert-logs" | "oidc" | "danger" | "provider" | "badges" } = $props();
+  const alertLogData = { alert_config_id: "1" } as ComponentProps<typeof AlertLogs>["data"];
   createAdminI18n("pl");
 </script>
 
@@ -20,7 +23,10 @@
 {:else if view === "badges"}
   <Badges />
 {:else if view === "alert-logs"}
-  <AlertLogs data={{ alert_config_id: "1" } as ComponentProps<typeof AlertLogs>["data"]} />
+  <Toaster />
+  <Tooltip.Provider>
+    <AlertLogs data={alertLogData} />
+  </Tooltip.Provider>
 {:else if view === "oidc"}
   <Oidc />
 {:else if view === "danger"}

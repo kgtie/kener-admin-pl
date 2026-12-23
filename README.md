@@ -157,7 +157,7 @@ Requirements: **Node.js 24.14 or newer**, npm and a running **Redis** instance. 
 
 ## Utrzymanie / Maintenance
 
-Katalogi panelu / Panel catalogues: `src/lib/admin-i18n/en.json`, `pl.json` and `cs.json` — **1,932 messages per language**.
+Katalogi panelu / Panel catalogues: `src/lib/admin-i18n/en.json`, `pl.json` and `cs.json` — **1,967 messages per language**.
 
 ```bash
 node scripts/admin-i18n/check-upstream.mjs
@@ -179,6 +179,6 @@ EN: contributions in additional languages are welcome. Add a catalogue and one e
 
 Autor i opiekun forka / Fork author and maintainer: **[kgtie](https://github.com/kgtie)**.
 
-Kener Admin PL bazuje na / is based on [Kener](https://github.com/rajnandan1/kener), **v4.2.1** (`4079600afe3f6da59b17879df918a79932f30404`), by **Raj Nandan Sharma**.
+Kener Admin PL bazuje na / is based on [Kener](https://github.com/rajnandan1/kener), **v4.3.1** (`38bbd002f2803365d6059c18e9d9ec62397a6376`), by **Raj Nandan Sharma**.
 
 [MIT License](LICENSE) · [Informacje licencyjne / License notices](THIRD-PARTY-NOTICES.md) · [Dokumentacja Kenera / Kener documentation](https://kener.ing/docs/v4/getting-started/introduction) · [Contributing](.github/CONTRIBUTING.md)
